@@ -335,12 +335,24 @@ img{display:block;max-width:100%}
 
       <article class="card">
         <div class="card-in tilt">
+          <div class="shot logo"><img src="assets/work/radd.svg" alt="Radd wordmark" loading="lazy"></div>
+          <div class="meta">
+            <div><h3>Radd</h3><div class="kind">JDM Studio · AI customer-service engine · Prototype</div></div>
+            <span></span>
+            <p>An AI receptionist for guest houses and small businesses. It answers in Darija, Arabic, French and English from the business's own information, records booking requests for a person to confirm, and hands over the moment it does not know. A new business is a new configuration, not new code.</p>
+            <div class="proof"><span>Prototype, not yet live</span><span>66 automated tests</span><span>Built to cost less per conversation</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-in tilt">
           <a class="shot" href="https://soukova.vercel.app" target="_blank" rel="noopener" data-cursor="view">
             <div class="chrome"><i></i><i></i><i></i><span>soukova.vercel.app</span></div>
             <img src="assets/work/soukova.jpg" alt="Soukova marketplace homepage" loading="lazy">
           </a>
           <div class="meta">
-            <div><h3>Soukova</h3><div class="kind">Darija-native AI marketplace · Live</div></div>
+            <div><h3>Soukova</h3><div class="kind">Darija-native AI marketplace · Live prototype</div></div>
             <a class="go" href="https://soukova.vercel.app" target="_blank" rel="noopener" aria-label="Open Soukova"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
             <p>An artisan takes one photo and speaks in Darija. Souki, the built-in assistant, writes the listing in Arabic, French and English, suggests a fair price and publishes it, then answers buyers in their own language.</p>
             <div class="proof"><span>Voice → listing → live shop</span><span>4 languages</span><span>Presented at America 250 AI Fellowship</span></div>
@@ -405,7 +417,7 @@ img{display:block;max-width:100%}
       </article>
 
     </div>
-    <div class="count" id="count">01 / 05</div>
+    <div class="count" id="count">01 / 06</div>
     <div class="prog"><i id="progBar"></i></div>
   </div>
 </section>
@@ -445,7 +457,7 @@ img{display:block;max-width:100%}
         <li><span>2026</span><div><b>JDM Studio</b>, founder</div></li>
         <li><span>2026</span><div><b>Wonderful and Co</b>, AI engineering in a venture studio</div></li>
         <li><span>Since 2025</span><div><b>Qwasar Silicon Valley</b>, AI &amp; full-stack engineering</div></li>
-        <li><span>2026 to 2030</span><div><b>University of the People</b>, B.S. Computer Science</div></li>
+        <li><span>Since 2026</span><div><b>University of the People</b>, Associate Degree in Computer Science (in progress)</div></li>
         <li><span>2023 to 2026</span><div><b>Elite Yassmin Cooperative</b>, founder</div></li>
       </ul>
     </div>
@@ -458,6 +470,7 @@ img{display:block;max-width:100%}
     <div class="label">Recognition</div>
     <h2 class="d">A few moments <span class="it">I'm proud of.</span></h2>
     <div class="rrow"><div class="yr">2026</div><h3>America 250 AI Fellowship<small>AI Cohort 2026 · supported by the U.S. Department of State</small></h3><p>One of 25 fellows in a six-month programme on ethical AI and innovation, with Dar America Casablanca and the AFCD Foundation.</p></div>
+    <div class="rrow"><div class="yr">2026</div><h3>NVIDIA Inception<small>JDM Studio · startup programme</small></h3><p>JDM Studio was accepted into NVIDIA Inception in November 2026.</p></div>
     <div class="rrow"><div class="yr">2026</div><h3>IBM Dev Day AI Hackathon<small>IBM · watsonx</small></h3><p>Led ORBIT, a multi-agent orchestration system on watsonx Orchestrate.</p></div>
     <div class="rrow"><div class="yr">2024</div><h3>National Award, Link Artisanal Dakhla<small>Kingdom of Morocco</small></h3><p>Recognition for a programme connecting Dakhla's craftspeople to wider markets.</p></div>
     <div class="rrow"><div class="yr">2024</div><h3>Digital Skills Cup, national top 20<small>IT security track</small></h3><p>Ranked among the top 20 in Morocco's national digital skills competition.</p></div>
@@ -472,7 +485,7 @@ img{display:block;max-width:100%}
     <h2 class="d">Let's build <span class="it">something</span><br>that matters.</h2>
     <div class="c-g">
       <div>
-        <a class="mail" href="mailto:leilacheikhee@gmail.com">leilacheikhee@gmail.com</a>
+        <a class="mail" href="mailto:leila@jdm-studio.com">leila@jdm-studio.com</a>
         <div class="socials">
           <a href="https://www.linkedin.com/in/leilacheikhe" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/leilacheikhee-web" target="_blank" rel="noopener">GitHub</a>
@@ -638,7 +651,7 @@ document.getElementById('submitBtn').addEventListener('click',async function(){
       body:JSON.stringify({name:v('fname'),email:v('femail'),organization:v('forg'),subject:document.getElementById('fsubject').value,message:v('fmessage')})});
     if(!r.ok)throw new Error();
     label.textContent='Message sent';note.textContent='Thank you. I will get back to you personally.';document.getElementById('contactForm').reset();
-  }catch(e){btn.disabled=false;label.textContent='Send message';note.textContent='Something went wrong. Please email leilacheikhee@gmail.com directly.';}
+  }catch(e){btn.disabled=false;label.textContent='Send message';note.textContent='Something went wrong. Please email leila@jdm-studio.com directly.';}
 });
 })();
 </script>
