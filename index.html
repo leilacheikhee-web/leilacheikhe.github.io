@@ -145,6 +145,20 @@ img{display:block;max-width:100%}
 .prog{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;height:2px;background:var(--line-l)}
 .prog i{display:block;height:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
 
+/* ── Research ── */
+.research{padding:clamp(110px,14vw,190px) 0 clamp(60px,8vw,110px)}
+.research h2{font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;margin-top:22px}
+.research h2 .it{color:var(--sail)}
+.research .intro{color:var(--ink-2);font-size:18px;max-width:52ch;margin-top:22px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:60px}
+.rcard{display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:22px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .6s var(--ease),box-shadow .6s}
+.rcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(16,32,46,.45)}
+.rcard .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lagoon)}
+.rcard h3{font-family:var(--display);font-weight:380;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em;line-height:1.08}
+.rcard p{color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.rcard .num{font-family:var(--display);font-size:30px;color:var(--ocean);letter-spacing:-.03em;margin-top:auto}
+.rcard .more{font-weight:700;font-size:14px}
+
 /* ── Capabilities ── */
 .caps{padding:clamp(110px,14vw,190px) 0}
 .caps-head{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;margin-bottom:70px;align-items:end}
@@ -269,6 +283,7 @@ img{display:block;max-width:100%}
     <a href="#top" class="logo" aria-label="Leila Cheikhe, home"><span class="mk">lc</span>Leila Cheikhe</a>
     <ul class="menu">
       <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#capabilities">Capabilities</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#recognition">Recognition</a></li>
@@ -278,7 +293,7 @@ img{display:block;max-width:100%}
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Mobile">
-  <a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#about">About</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
+  <a href="#work">Work</a><a href="#research">Research</a><a href="#capabilities">Capabilities</a><a href="#about">About</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
 </nav>
 
 <main id="top">
@@ -419,6 +434,38 @@ img{display:block;max-width:100%}
     </div>
     <div class="count" id="count">01 / 06</div>
     <div class="prog"><i id="progBar"></i></div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="label">Open research</div>
+    <h2 class="d">Measured, <span class="it">in public.</span></h2>
+    <p class="intro">Benchmarks anyone can rerun: what AI costs Darija speakers, and the GPU work that makes models cheaper to run.</p>
+    <div class="rgrid">
+      <a class="rcard" href="research/darija-tokenizer-tax.html">
+        <span class="k">Language</span>
+        <h3>The Darija tokenizer tax</h3>
+        <p>Darija needs more tokens than English for the same sentence on every major tokenizer. I measured 11 of them, then trained one that removes most of the gap.</p>
+        <span class="num">1.43x to 3.51x</span>
+        <span class="more">Read the case study</span>
+      </a>
+      <a class="rcard" href="research/gpu-kernels.html">
+        <span class="k">GPU performance</span>
+        <h3>Softmax and cross-entropy kernels</h3>
+        <p>A CUDA softmax within 3% of Triton, and a fused loss and gradient kernel in CUDA and Triton that needs a third of PyTorch's memory.</p>
+        <span class="num">2.4x to 2.9x faster</span>
+        <span class="more">Read the case study</span>
+      </a>
+      <a class="rcard" href="https://github.com/leilacheikhee-web/backprop-from-scratch" target="_blank" rel="noopener">
+        <span class="k">Foundations</span>
+        <h3>Backprop from scratch</h3>
+        <p>A neural network in NumPy with every gradient written by hand, checked against PyTorch and finite differences.</p>
+        <span class="num">matches PyTorch to 5.6e-17</span>
+        <span class="more">See the code</span>
+      </a>
+    </div>
   </div>
 </section>
 

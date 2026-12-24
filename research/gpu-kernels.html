@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU kernels in CUDA and Triton | Leila Cheikhe</title>
+<meta name="description" content="A row softmax within 3% of Triton and a fused softmax plus cross-entropy kernel 2.4x to 2.9x faster than PyTorch on a Tesla T4.">
+<meta property="og:title" content="GPU kernels in CUDA and Triton">
+<meta property="og:description" content="Fused softmax and cross-entropy, 2.4x to 2.9x faster than PyTorch on a T4, with a third of the memory.">
+<meta property="og:image" content="https://raw.githubusercontent.com/leilacheikhee-web/backprop-from-scratch/main/gpu/results/fused_ce.png">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<div class="top"><a href="../"><img src="../assets/logo.svg" alt="">Leila Cheikhe</a><a href="../#research">All research</a></div>
+<main>
+<div class="label">Case study · GPU performance</div>
+<h1>Kernels that make <em>models cheaper</em> to run</h1>
+<p class="lede">Every token a model reads ends in a softmax, and every training step ends in a cross-entropy loss. I wrote both as GPU kernels in CUDA and in Triton, and benchmarked them against PyTorch under the same rules.</p>
+
+<div class="facts">
+<div class="fact"><b>2.4x to 2.9x</b><span>faster than PyTorch for loss plus gradient, on a Tesla T4</span></div>
+<div class="fact"><b>within 3%</b><span>of Triton for my single-pass CUDA softmax at every size</span></div>
+<div class="fact"><b>9.5e-7</b><span>worst error against PyTorch, across all sizes</span></div>
+</div>
+
+<h2>1. Row softmax: four kernels, one fair benchmark</h2>
+<p>I wrote three CUDA softmax kernels, a classic 3-pass one, an online one and a single-pass one, and compared them with Triton and PyTorch on 4,096 rows from 128 to 16,384 columns. The single-pass kernel keeps each row in registers, gives short rows one warp and long rows one block, and loads four floats at a time. It reads each row from memory once, which is the idea Triton uses.</p>
+<table>
+<tr><th class="n">Columns</th><th class="n">CUDA 3-pass</th><th class="n">CUDA 1-pass</th><th class="n">Triton</th></tr>
+<tr><td class="n">1,024</td><td class="n">226 GB/s</td><td class="n">224 GB/s</td><td class="n">228 GB/s</td></tr>
+<tr><td class="n">4,096</td><td class="n">191 GB/s</td><td class="n">229 GB/s</td><td class="n">229 GB/s</td></tr>
+<tr><td class="n">16,384</td><td class="n">117 GB/s</td><td class="n">229 GB/s</td><td class="n">229 GB/s</td></tr>
+</table>
+<p>The same kernel is ported to HIP for AMD MI300X. It builds for that GPU, and I label it as not yet run until I have time on the hardware.</p>
+
+<h2>2. Fused softmax plus cross-entropy</h2>
+<p>PyTorch computes the loss and its gradient in several passes over the logits and keeps extra copies in memory. My kernel does it in two reads: the first pass finds each row's maximum and sum online, the second writes the gradient directly. An in-place option overwrites the logits with the gradient and needs no extra memory at all.</p>
+<table>
+<tr><th>Rows x vocabulary</th><th class="n">PyTorch</th><th class="n">Triton</th><th class="n">CUDA</th></tr>
+<tr><td>4,096 x 4,096</td><td class="n">2.00 ms</td><td class="n">0.83 ms</td><td class="n">0.83 ms</td></tr>
+<tr><td>4,096 x 32,000</td><td class="n">19.03 ms</td><td class="n">6.69 ms</td><td class="n">6.86 ms</td></tr>
+<tr><td>2,048 x 128,256</td><td class="n">38.37 ms</td><td class="n">13.19 ms</td><td class="n">14.27 ms</td></tr>
+</table>
+<figure><img src="https://raw.githubusercontent.com/leilacheikhee-web/backprop-from-scratch/main/gpu/results/fused_ce.png" alt="Chart of fused cross-entropy speed-up and bandwidth on a Tesla T4" loading="lazy"><figcaption>Speed-up over PyTorch and memory bandwidth, Tesla T4.</figcaption></figure>
+<p>At a 128,256-token vocabulary, the size of Llama 3's, PyTorch needs about 3,000 MB of extra memory. The fused kernel needs about 1,000 MB, or none in place.</p>
+
+<h2>The mistake I caught</h2>
+<p>One early result showed 286 GB/s, close to the T4's limit. It was too good. The small test fitted in the GPU's L2 cache, so the kernel was not reading from memory at all. I rebuilt the benchmark with one timer for every kernel and the cache cleared before each run, and the honest number was 187.5 GB/s. I corrected it before anyone relied on it.</p>
+
+<h2>What I would do next</h2>
+<ul>
+<li>Add bf16 inputs and ignore-index support, so the kernel can drop into a real training loop.</li>
+<li>Run the HIP versions on MI300X and publish those numbers next to the T4 ones.</li>
+<li>Fuse layer norm and attention with the same method.</li>
+</ul>
+
+<div class="links">
+<a class="btn" href="https://github.com/leilacheikhee-web/backprop-from-scratch" target="_blank" rel="noopener">Fused kernel on GitHub</a>
+<a class="btn line" href="https://github.com/leilacheikhee-web/cuda-triton-softmax-t4" target="_blank" rel="noopener">Softmax on GitHub</a>
+</div>
+</main>
+<footer>Leila Cheikhe · Dakhla, Morocco</footer>
+</body>
+</html>
