@@ -146,6 +146,12 @@ img{display:block;max-width:100%}
 .prog i{display:block;height:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
 
 /* ── Research ── */
+.proofband{background:var(--paper);border-bottom:1px solid var(--line);padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px)}
+.proofband .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px 34px;margin-top:34px}
+.proofband .pv{font-family:var(--display);font-weight:340;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.045em;color:var(--ocean)}
+.proofband .pv .it{color:var(--sail)}
+.proofband p{margin-top:14px;font-size:15.5px;line-height:1.55;color:var(--ink-2);max-width:30ch}
+.proofband p b{color:var(--ink)}
 .research{padding:clamp(110px,14vw,190px) 0 clamp(60px,8vw,110px)}
 .research h2{font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;margin-top:22px}
 .research h2 .it{color:var(--sail)}
@@ -282,8 +288,8 @@ img{display:block;max-width:100%}
   <div class="wrap">
     <a href="#top" class="logo" aria-label="Leila Cheikhe, home"><span class="mk">lc</span>Leila Cheikhe</a>
     <ul class="menu">
-      <li><a href="#work">Work</a></li>
       <li><a href="#research">Research</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#capabilities">Capabilities</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#recognition">Recognition</a></li>
@@ -293,7 +299,7 @@ img{display:block;max-width:100%}
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Mobile">
-  <a href="#work">Work</a><a href="#research">Research</a><a href="#capabilities">Capabilities</a><a href="#about">About</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
+  <a href="#research">Research</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#about">About</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
 </nav>
 
 <main id="top">
@@ -303,7 +309,7 @@ img{display:block;max-width:100%}
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="hero-top">
     <div class="wrap">
-      <p class="intro hero-in">I build AI for the languages and markets the world overlooked: <strong>voice-first products in Darija, Arabic and French</strong>, and the software real Moroccan businesses run on.</p>
+      <p class="intro hero-in">I build AI infrastructure for the languages the world overlooked: <strong>GPU kernels that make models cheaper to run</strong>, and products that understand Darija, Arabic, French and English.</p>
       <div class="coords hero-in"><div class="role">ML Systems Engineer <em>&amp;</em> Founder, JDM Studio</div><span>●</span> Dakhla, Morocco · 23.68° N, 15.96° W</div>
     </div>
   </div>
@@ -334,15 +340,60 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
+<!-- PROOF -->
+<section class="proofband" id="proof">
+  <div class="wrap">
+    <div class="label">In numbers</div>
+    <div class="pgrid">
+      <div><div class="pv">1 <span class="it">of</span> 25</div><p><b>America 250 AI Fellow</b>, selected for the 2026 cohort supported by the U.S. Department of State.</p></div>
+      <div><div class="pv">2.4x<span class="it">+</span></div><p><b>Faster than PyTorch.</b> My fused softmax and cross-entropy kernel in CUDA and Triton, 2.4x to 2.9x on a T4.</p></div>
+      <div><div class="pv">NVIDIA</div><p><b>Inception member.</b> JDM Studio was accepted into NVIDIA's startup programme in November 2026.</p></div>
+      <div><div class="pv">48,818</div><p><b>Darija sentences</b> behind my open benchmarks on tokenizers and search, public and rerunnable by anyone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="label">Open research</div>
+    <h2 class="d">Measured, <span class="it">in public.</span></h2>
+    <p class="intro">Benchmarks anyone can rerun: what AI costs Darija speakers, and the GPU work that makes models cheaper to run.</p>
+    <div class="rgrid">
+      <a class="rcard" href="research/darija-tokenizer-tax.html">
+        <span class="k">Language</span>
+        <h3>The Darija tokenizer tax</h3>
+        <p>Darija needs more tokens than English for the same sentence on every major tokenizer. I measured 11 of them, then trained one that removes most of the gap.</p>
+        <span class="num">1.43x to 3.51x</span>
+        <span class="more">Read the case study</span>
+      </a>
+      <a class="rcard" href="research/gpu-kernels.html">
+        <span class="k">GPU performance</span>
+        <h3>Softmax and cross-entropy kernels</h3>
+        <p>A CUDA softmax within 3% of Triton, and a fused loss and gradient kernel in CUDA and Triton that needs a third of PyTorch's memory.</p>
+        <span class="num">2.4x to 2.9x faster</span>
+        <span class="more">Read the case study</span>
+      </a>
+      <a class="rcard" href="https://github.com/leilacheikhee-web/backprop-from-scratch" target="_blank" rel="noopener">
+        <span class="k">Foundations</span>
+        <h3>Backprop from scratch</h3>
+        <p>A neural network in NumPy with every gradient written by hand, checked against PyTorch and finite differences.</p>
+        <span class="num">matches PyTorch to 5.6e-17</span>
+        <span class="more">See the code</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- WORK -->
 <section class="work" id="work">
   <div class="work-head">
     <div class="wrap">
       <div>
-        <div class="label">Selected work</div>
-        <h2 class="d" style="margin-top:22px">Things I've <span class="it">shipped.</span></h2>
+        <div class="label">Products and clients</div>
+        <h2 class="d" style="margin-top:22px">From the model <span class="it">to the market.</span></h2>
       </div>
-      <p>Live products and delivered client work, built end to end, from the model to the interface.</p>
+      <p>AI products I founded and systems I delivered for clients, designed and built end to end.</p>
     </div>
   </div>
   <div class="hscroll" id="hscroll">
@@ -355,7 +406,7 @@ img{display:block;max-width:100%}
             <div><h3>Radd</h3><div class="kind">JDM Studio · AI customer-service engine · Prototype</div></div>
             <span></span>
             <p>An AI receptionist for guest houses and small businesses. It answers in Darija, Arabic, French and English from the business's own information, records booking requests for a person to confirm, and hands over the moment it does not know. A new business is a new configuration, not new code.</p>
-            <div class="proof"><span>Prototype, not yet live</span><span>66 automated tests</span><span>Built to cost less per conversation</span></div>
+            <div class="proof"><span>4 languages</span><span>66 automated tests</span><span>Built to cost less per conversation</span></div>
           </div>
         </div>
       </article>
@@ -419,53 +470,9 @@ img{display:block;max-width:100%}
         </div>
       </article>
 
-      <article class="card">
-        <div class="card-in tilt">
-          <div class="shot logo"><img src="assets/elite-yassmin.png" alt="Elite Yassmin Cooperative logo" loading="lazy"></div>
-          <div class="meta">
-            <div><h3>Elite Yassmin</h3><div class="kind">Founder · Cooperative · 2023 to 2026</div></div>
-            <span></span>
-            <p>The natural-cosmetics and handmade-goods cooperative I founded and led in Dakhla for three years. It won the National Solidarity Generation Award and taught me what makers need from technology.</p>
-            <div class="proof"><span>National Solidarity Generation Award</span><span>Founder &amp; president</span></div>
-          </div>
-        </div>
-      </article>
-
     </div>
-    <div class="count" id="count">01 / 06</div>
+    <div class="count" id="count">01 / 05</div>
     <div class="prog"><i id="progBar"></i></div>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-<section class="research" id="research">
-  <div class="wrap">
-    <div class="label">Open research</div>
-    <h2 class="d">Measured, <span class="it">in public.</span></h2>
-    <p class="intro">Benchmarks anyone can rerun: what AI costs Darija speakers, and the GPU work that makes models cheaper to run.</p>
-    <div class="rgrid">
-      <a class="rcard" href="research/darija-tokenizer-tax.html">
-        <span class="k">Language</span>
-        <h3>The Darija tokenizer tax</h3>
-        <p>Darija needs more tokens than English for the same sentence on every major tokenizer. I measured 11 of them, then trained one that removes most of the gap.</p>
-        <span class="num">1.43x to 3.51x</span>
-        <span class="more">Read the case study</span>
-      </a>
-      <a class="rcard" href="research/gpu-kernels.html">
-        <span class="k">GPU performance</span>
-        <h3>Softmax and cross-entropy kernels</h3>
-        <p>A CUDA softmax within 3% of Triton, and a fused loss and gradient kernel in CUDA and Triton that needs a third of PyTorch's memory.</p>
-        <span class="num">2.4x to 2.9x faster</span>
-        <span class="more">Read the case study</span>
-      </a>
-      <a class="rcard" href="https://github.com/leilacheikhee-web/backprop-from-scratch" target="_blank" rel="noopener">
-        <span class="k">Foundations</span>
-        <h3>Backprop from scratch</h3>
-        <p>A neural network in NumPy with every gradient written by hand, checked against PyTorch and finite differences.</p>
-        <span class="num">matches PyTorch to 5.6e-17</span>
-        <span class="more">See the code</span>
-      </a>
-    </div>
   </div>
 </section>
 
