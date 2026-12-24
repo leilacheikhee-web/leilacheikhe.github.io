@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Darija tokenizer tax | Leila Cheikhe</title>
+<meta name="description" content="How many more tokens Moroccan Darija costs than English on 11 LLM tokenizers, and a Darija-aware tokenizer that cuts the cost.">
+<meta property="og:title" content="The Darija tokenizer tax">
+<meta property="og:description" content="Darija costs 1.43x to 3.51x the tokens of English. A tokenizer trained on Darija uses 36% fewer Arabic-script tokens than GPT-4o.">
+<meta property="og:image" content="https://raw.githubusercontent.com/leilacheikhee-web/darija-tokenizer-tax/main/results/tokenizer_tax.png">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<div class="top"><a href="../"><img src="../assets/logo.svg" alt="">Leila Cheikhe</a><a href="../#research">All research</a></div>
+<main>
+<div class="label">Case study · Language</div>
+<h1>The Darija <em>tokenizer tax</em></h1>
+<p class="lede">LLMs bill by the token. I measured how many more tokens Moroccan Darija needs than English for the same sentence, on the tokenizers behind today's models, then trained a tokenizer that removes most of the gap.</p>
+
+<div class="facts">
+<div class="fact"><b>1.43x to 3.51x</b><span>the tokens of English, Darija in Arabic script, across 11 tokenizers</span></div>
+<div class="fact"><b>48,818</b><span>human-reviewed parallel sentences from the Darija Open Dataset</span></div>
+<div class="fact"><b>36% fewer</b><span>Arabic-script tokens than GPT-4o with my 32k Darija tokenizer</span></div>
+</div>
+
+<h2>The problem</h2>
+<p>A Darija speaker who uses an AI product pays for every token: in API cost, in waiting time and in how much of the conversation the model can remember. If Darija needs more tokens than English for the same meaning, Darija speakers get a slower, more expensive and more forgetful product. Nobody had measured this across the tokenizers Moroccan businesses actually use.</p>
+
+<h2>What I measured</h2>
+<p>Every row of the Darija Open Dataset has the same sentence in English, in Darija written in Latin letters (Arabizi, the way most Moroccans type on WhatsApp) and in Darija written in Arabic script. I counted tokens for all three versions on 11 tokenizers. The tax is total Darija tokens divided by total English tokens.</p>
+<table>
+<tr><th>Tokenizer</th><th class="n">Tax, Arabizi</th><th class="n">Tax, Arabic script</th></tr>
+<tr><td>XLM-RoBERTa</td><td class="n">1.69x</td><td class="n">1.43x</td></tr>
+<tr><td>Gemma 3</td><td class="n">1.77x</td><td class="n">1.53x</td></tr>
+<tr><td>GPT-4o</td><td class="n">1.85x</td><td class="n">1.65x</td></tr>
+<tr><td>Llama 3.2</td><td class="n">1.91x</td><td class="n">1.76x</td></tr>
+<tr><td>Qwen 2.5</td><td class="n">1.93x</td><td class="n">1.80x</td></tr>
+<tr><td>GPT-4</td><td class="n">1.93x</td><td class="n">2.89x</td></tr>
+<tr><td>Phi-3.5 mini</td><td class="n">1.90x</td><td class="n">3.51x</td></tr>
+</table>
+<figure><img src="https://raw.githubusercontent.com/leilacheikhee-web/darija-tokenizer-tax/main/results/tokenizer_tax.png" alt="Bar chart of the Darija tokenizer tax on 11 tokenizers" loading="lazy"><figcaption>Seven of the 11 tokenizers. The full table, with token counts, is in the repository.</figcaption></figure>
+
+<h2>Removing the tax</h2>
+<p>I trained byte-level BPE tokenizers, the same family as GPT-4o, Llama 3 and Qwen, on 90% of the rows and counted tokens on the other 10%, which the tokenizers never saw. At 32,000 tokens, the Darija-aware tokenizer brings the Arabic-script tax to 0.99x, down from 1.66x for GPT-4o on the same held-out sentences: 36% fewer tokens.</p>
+
+<h2>The trade-off</h2>
+<p>The same tokenizer uses 6% more tokens for English than GPT-4o. That is the honest price of a vocabulary built for Darija, and the right choice for a product whose users write mostly in Darija.</p>
+
+<h2>What I would do next</h2>
+<ul>
+<li>Measure longer and more technical Darija text, not only short everyday sentences.</li>
+<li>Test real WhatsApp spelling, which varies more than the dataset's conventions.</li>
+<li>Extend a production model's vocabulary with the Darija tokens and measure quality, not only token count.</li>
+</ul>
+
+<div class="links">
+<a class="btn" href="https://github.com/leilacheikhee-web/darija-tokenizer-tax" target="_blank" rel="noopener">Code and data on GitHub</a>
+<a class="btn line" href="gpu-kernels.html">Next: GPU kernels</a>
+</div>
+</main>
+<footer>Leila Cheikhe · Dakhla, Morocco</footer>
+</body>
+</html>
