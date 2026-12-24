@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Darija assistant that knows when to stop | Leila Cheikhe</title>
+<meta name="description" content="A customer-service assistant for Moroccan businesses that answers in English, French and Darija, runs on a CPU with no LLM, and hands off to a person when unsure.">
+<meta property="og:title" content="A Darija assistant that knows when to stop">
+<meta property="og:description" content="Four languages, no LLM, no API key. Multilingual embeddings lift accuracy from 65% to 75% and cut wrong answers from 30% to 17%.">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<div class="top"><a href="../"><img src="../assets/logo.svg" alt="">Leila Cheikhe</a><a href="../#research">All research</a></div>
+<main>
+<div class="label">Case study · Product</div>
+<h1>A Darija assistant that <em>knows when to stop</em></h1>
+<p class="lede">Guests write to a Dakhla guest house in English, French, Darija in Arabic script and Darija in Latin letters, often in the same week. I built an assistant that answers all four from the business's own facts, and passes the question to a person when it is not sure.</p>
+
+<div class="facts">
+<div class="fact"><b>4 languages</b><span>English, French, Darija in Arabic script and Arabizi, with 100% language detection</span></div>
+<div class="fact"><b>65% to 75%</b><span>top-1 accuracy, TF-IDF alone and with a small multilingual embedding model</span></div>
+<div class="fact"><b>30% to 17%</b><span>wrong answers on in-scope questions at the default setting</span></div>
+</div>
+
+<h2>The problem</h2>
+<p>A small business cannot afford a wrong answer about a price or a cancellation rule, and it cannot afford an LLM bill that grows with every message. Most chatbot demos answer everything, confidently. For a guest house, an assistant that says "let me check with the team" at the right moment is worth more than one that is right 90% of the time and invents the rest.</p>
+
+<h2>How it works</h2>
+<p>There is no generative model. Every reply is written in advance by the business, in each language, so the assistant cannot invent a fact. It detects the language, normalizes Arabic letter variants, transliterates Arabizi to Arabic script so "chhal" and "شحال" meet, and scores the question against every topic with character and word TF-IDF. A multilingual embedding model can be blended in. Below a confidence threshold, it hands off.</p>
+
+<h2>What I measured</h2>
+<p>I wrote 72 questions the knowledge base never saw: 60 paraphrases of 15 topics in four languages, and 12 questions it should refuse, like asking for a dentist. Then I swept the threshold for every setting on a free Colab CPU.</p>
+<table>
+<tr><th>Setting</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Off-topic handed off</th></tr>
+<tr><td>TF-IDF only</td><td class="n">61.7%</td><td class="n">30.0%</td><td class="n">8.3%</td></tr>
+<tr><td>TF-IDF only, strict</td><td class="n">43.3%</td><td class="n">8.3%</td><td class="n">83.3%</td></tr>
+<tr><td>+ e5-small (default)</td><td class="n">65.0%</td><td class="n">16.7%</td><td class="n">33.3%</td></tr>
+<tr><td>+ e5-base</td><td class="n">55.0%</td><td class="n">11.7%</td><td class="n">75.0%</td></tr>
+</table>
+
+<h2>The trade-off</h2>
+<p>The threshold is a dial between answering more and being wrong less, and the right setting is a business decision, not a model decision. The larger embedding model did not beat the small one on accuracy. The weak spot is off-topic questions: at the default, two thirds still get the nearest answer. That is what I would fix first.</p>
+
+<h2>What I would do next</h2>
+<ul>
+<li>Train a small "not covered" classifier on real off-topic guest messages.</li>
+<li>Replace my written paraphrases with a few hundred real WhatsApp messages, where Arabizi spelling varies most.</li>
+<li>Connect it to WhatsApp as the first-response layer of Radd, with staff handoff in the same thread.</li>
+</ul>
+
+<div class="links">
+<a class="btn" href="https://github.com/leilacheikhee-web/darija-business-assistant" target="_blank" rel="noopener">Code and eval set on GitHub</a>
+<a class="btn line" href="darija-tokenizer-tax.html">Next: the Darija tokenizer tax</a>
+</div>
+</main>
+<footer>Leila Cheikhe · Dakhla, Morocco</footer>
+</body>
+</html>
