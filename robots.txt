@@ -1,0 +1,5 @@
+# robots.txt for https://leilacheikhe.com
+User-agent: *
+Allow: /
+
+Sitemap: https://leilacheikhe.com/sitemap.xml

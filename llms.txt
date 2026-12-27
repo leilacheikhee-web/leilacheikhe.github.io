@@ -1,0 +1,22 @@
+# Leila Cheikhe
+
+> Leila Cheikhe is the founder and CEO of JDM Studio, an AI technology company in Dakhla, Morocco. She builds the AI stack for Arabic and Darija, from GPU kernels to products, and is an America 250 AI Fellow (2026 cohort).
+
+- Role: Founder and CEO, JDM Studio (https://www.jdm-studio.com)
+- Location: Dakhla, Morocco
+- Work: GPU inference (CUDA, Triton), model fine-tuning, AI agents, product engineering
+- Languages: Darija, Arabic, French, English
+- Contact: leila@jdm-studio.com
+
+## Research
+
+- [The Darija tokenizer tax](https://leilacheikhe.com/research/darija-tokenizer-tax.html): how many more tokens Moroccan Darija costs than English on 11 LLM tokenizers, and a Darija-aware tokenizer that cuts the cost.
+- [GPU kernels in CUDA and Triton](https://leilacheikhe.com/research/gpu-kernels.html): a row softmax within 3% of Triton and a fused softmax plus cross-entropy kernel 2.4x to 2.9x faster than PyTorch on a Tesla T4.
+- [A Darija assistant that knows when to stop](https://leilacheikhe.com/research/darija-business-assistant.html): a customer-service assistant in English, French and Darija that runs on a CPU and hands off to a person when unsure.
+
+## About
+
+- [CV](https://leilacheikhe.com/cv.html)
+- [LinkedIn](https://www.linkedin.com/in/leilacheikhe)
+- [GitHub](https://github.com/leilacheikhee-web)
+- [Writing](https://leilacheikhe.substack.com)
