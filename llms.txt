@@ -13,6 +13,7 @@
 - [The Darija tokenizer tax](https://leilacheikhe.com/research/darija-tokenizer-tax.html): how many more tokens Moroccan Darija costs than English on 11 LLM tokenizers, and a Darija-aware tokenizer that cuts the cost.
 - [GPU kernels in CUDA and Triton](https://leilacheikhe.com/research/gpu-kernels.html): a row softmax within 3% of Triton and a fused softmax plus cross-entropy kernel 2.4x to 2.9x faster than PyTorch on a Tesla T4.
 - [A Darija assistant that knows when to stop](https://leilacheikhe.com/research/darija-business-assistant.html): a customer-service assistant in English, French and Darija that runs on a CPU and hands off to a person when unsure.
+- [AI in Morocco's Cooperative Economy](https://leilacheikhe.com/research/ai-morocco-cooperative-economy.html): a white paper on where AI helps Morocco's 65,315 cooperatives, where it should not be used, what it costs in Darija, and a one-month pilot.
 
 ## About
 
